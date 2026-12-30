@@ -61,3 +61,21 @@ def decode(chaine, n=1):			    # on travaille avec une chaine de caractère 'cha
         origin += decalCar(car, -n)	    # on ajoute à 'origin' l'équivalent décalé avec la fonction 'decalCar'
     return origin						# on retourne 'origin'
     
+### Tests
+print("***** Batterie de test du chiffrement de César *****\n")
+
+# Termes simples
+blabla = "blabla"
+blabla_coded = encode(blabla)
+print(f"Le terme '{blabla}' décalé de 1 donne : {blabla_coded}")
+print(f"Décodons '{blabla_coded}' : {decode(blabla_coded)}\n")
+
+blabla_coded = encode(blabla, 10)
+print(f"Le terme '{blabla}' décalé de 10 donne : {blabla_coded}")
+print(f"Décodons '{blabla_coded}' : {decode(blabla_coded, 10)}\n")
+
+# Plus complexes (avec des éléments hors alphabet et des majuscules)
+sent = "Oh! Un chat mange dans l'espace..."
+coded_sent = encode(sent)
+print(f"La phrase '{sent}' décalé de 1 donne : {coded_sent}")
+print(f"Décodons '{coded_sent}' : {decode(coded_sent)}\n")

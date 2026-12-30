@@ -13,19 +13,37 @@ def estMajuscule(car):
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 #1.2 Le chiffrement de César
 
-"""La fonction 'decalageCar' retourne une nouvelle lettre minuscule décalée de n positions dans l'alphabet par rapport à une lettre, donnés en argument."""
-def decalageCar(str, n):								# On travaille avec une lettre minuscule str et un entier n
-	decal = chr(ord(str) + n)							# On calcule la lettre décalée decal
-	if not(estMinuscule(decal)):						# Si decal n'est pas minuscule :
-		if ord(decal) > 122 and ord(decal) < 123 + n :	# ------------
-			diff = 123 - ord(str)						#  Résolution
-			decal = chr(97 + n - diff)					#     des
-		elif ord(decal) < 97 and ord(decal) > 97 + n:	#    divers
-			diff = ord(str) - 96						#   détails,
-			decal = chr(122 + n + diff)					#      et
-		else:											#   erreurs.
-			decal = str									# ------------
-	return decal										# On retourne decal
+"""La fonction 'decalCar' retourne une nouvelle lettre décalée de n positions dans l'alphabet"""
+def decalCar(car, n):		            # on travaille avec un caractère 'car' et un entier n (peut être négatif ou positif)
+    result = ''                         # on initialise une chaîne 'result' à vide
+    decal = chr(ord(car) + n)			# on calcule la lettre décalée 'decal'  
+
+    if estMinuscule(car):				### si 'car' est une minuscule :		        
+	    if not(estMinuscule(decal)):    ##  mais 'decal' est hors bornes :
+			if ord(decal) > 122:            # si 'decal' est après les minuscules :
+                diff = ord(decal) - 122     #   on calcule la différence avec 'z' (122)
+                result = chr(96 + diff)     #   on continue le décalage à partir du début de l'alphabet
+            else:                           # si 'decal' est avant les minuscules :
+                diff = 97 - ord(decal)      #   on calcule la différence avec 'a' (97)
+                result = chr(123 - diff)    #   on continue le décalage à partir de la fin de l'alphabet
+        else:                           ##  sinon le résultat est bien le décalage calculé
+            result = decal              
+
+	elif estMajuscule(car):             ### même chose que précédemment mais avec les majuscules
+        if not(estMajuscule(decal)):    
+            if ord(decal) > 90:
+                diff = ord(decal) - 90
+                result = chr(64 + diff)
+            else:
+                diff = 65 - ord(decal)
+                result = chr(91 - diff)
+        else:
+            result = decal 
+
+    else:                               ### si 'car' n'est pas une lettre de l'alphabet, on n'applique pas de décalage
+        result = car                    
+
+    return result                       # on retourne 'result'
 
 
 """La fonction 'decalageStr' fonctionne comme la fonction 'decalageCar' mais transforme une chaîne de caractère au lieu d'un seul."""

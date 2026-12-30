@@ -1,8 +1,13 @@
 #1.1 Le codage des caractères par des entiers
 
-"""La fonction 'estMinuscule' retourne si un caractère donné en argument est une lettre minuscule ou non."""
-def estMinuscule(str):
-	return ord(str) <= 122 and ord(str) >= 97
+"""La fonction 'estMinuscule' retourne si un caractère donné en argument est une lettre minuscule ou non"""
+def estMinuscule(car):
+	return ord(car) <= 122 and ord(car) >= 97   # les minuscules sont comprises entre les bornes 97 et 122 en ASCII
+
+
+"""La fonction 'estMajuscule' retourne si un caractère donné en argument est une lettre majuscule ou non"""
+def estMajuscule(car):
+	return ord(car) <= 90 and ord(car) >= 65    # les majuscules sont comprises entre les bornes 65 et 90 en ASCII
 
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""

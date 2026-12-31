@@ -50,26 +50,24 @@ def decalCar(car, n=1):
     decal = chr(ord(car) + n)	# on calcule la lettre décalée 'decal'
 
     if estMinuscule(car):				### si 'car' est une minuscule :
-        if not(estMinuscule(decal)):    ##  mais 'decal' est hors bornes :
+        while not(estMinuscule(decal)):    ##  mais 'decal' est hors bornes :
             if ord(decal) > 122:            # si 'decal' est après les minuscules :
                 diff = ord(decal) - 122     #   on calcule la différence avec 'z' (122)
-                result = chr(96 + diff)     #   on continue le décalage à partir du début de l'alphabet
+                decal = chr(96 + diff)      #   on continue le décalage à partir du début de l'alphabet
             else:                           # si 'decal' est avant les minuscules :
                 diff = 97 - ord(decal)      #   on calcule la différence avec 'a' (97)
-                result = chr(123 - diff)    #   on continue le décalage à partir de la fin de l'alphabet
-        else:                           ##  sinon le résultat est bien le décalage calculé
-            result = decal
+                decal = chr(123 - diff)     #   on continue le décalage à partir de la fin de l'alphabet                 
+        result = decal                     ##  sinon le résultat est bien le décalage calculé
 
     elif estMajuscule(car):             ### même chose que précédemment mais avec les majuscules
-        if not(estMajuscule(decal)):
+        while not(estMajuscule(decal)):
             if ord(decal) > 90:
                 diff = ord(decal) - 90
-                result = chr(64 + diff)
+                decal = chr(64 + diff)
             else:
                 diff = 65 - ord(decal)
-                result = chr(91 - diff)
-        else:
-            result = decal
+                decal = chr(91 - diff)
+        result = decal
 
     else:                               ### si 'car' n'est pas une lettre de l'alphabet, on n'applique pas de décalage
         result = car
@@ -108,24 +106,27 @@ def decode(chaine, n=1):			    # on travaille avec une chaine de caractère 'cha
     for car in chaine:					# pour chaque caractère de 'chaine' :
         origin += decalCar(car, -n)	    # on ajoute à 'origin' l'équivalent décalé avec la fonction 'decalCar'
     return origin						# on retourne 'origin'
-    
-### Tests
-print("*************** Batterie de test du chiffrement de César ***************\n")
 
-# Termes simples
-term = "blabla"
-coded_term = encode(term)
-print(f" Le terme '{term}' décalé de 1 donne :\n\t->  {coded_term}")
-print(f" Décodons '{coded_term}' :\n\t->  {decode(coded_term)}\n")
 
-coded_term = encode(term, 10)
-print(f" Le terme '{term}' décalé de 10 donne :\n\t->  {coded_term}")
-print(f" Décodons '{coded_term}' :\n\t-> {decode(coded_term, 10)}\n")
+### Corps du programme
+if __name__ == "__main__":
+    ### Tests
+    print("*************** Batterie de test du chiffrement de César ***************\n")
 
-# Plus complexes (avec des éléments hors alphabet et des majuscules)
-sent = "Oh! Un chat mange dans l'espace..."
-coded_sent = encode(sent)
-print(f" La phrase '{sent}' décalée de 1 donne :\n\t->  {coded_sent}")
-print(f" Décodons '{coded_sent}' :\n\t->  {decode(coded_sent)}\n")
+    # Termes simples
+    term = "blabla"
+    coded_term = encode(term)
+    print(f" Le terme '{term}' décalé de 1 donne :\n\t->  {coded_term}")
+    print(f" Décodons '{coded_term}' :\n\t->  {decode(coded_term)}\n")
 
-print("************************************************************************\n")
+    coded_term = encode(term, 10)
+    print(f" Le terme '{term}' décalé de 10 donne :\n\t->  {coded_term}")
+    print(f" Décodons '{coded_term}' :\n\t-> {decode(coded_term, 10)}\n")
+
+    # Plus complexes (avec des éléments hors alphabet et des majuscules)
+    sent = "Oh! Un chat mange dans l'espace..."
+    coded_sent = encode(sent)
+    print(f" La phrase '{sent}' décalée de 1 donne :\n\t->  {coded_sent}")
+    print(f" Décodons '{coded_sent}' :\n\t->  {decode(coded_sent)}\n")
+
+    print("************************************************************************\n")

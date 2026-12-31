@@ -1,18 +1,50 @@
 ### Chiffrement de César
+"""Ce module vise à simuler l'expérience d'un chiffrement de César.
+
+FONCTIONS : 
+
+    * estMinuscule()  : vérifie qu'un caractère est une lettre minuscule
+    * estMajuscule()  : vérifie qu'un caractère est une lettre majuscule
+    * decalCar()      : décale un caractère de 'n' pas dans l'alphabet
+    * encode()        : encode une séquence de caractères
+    * decode()        : décode une séquence de caractères
+"""
 
 # Manipulation des caractères
-"""La fonction 'estMinuscule' retourne si un caractère donné en argument est une lettre minuscule ou non"""
 def estMinuscule(car):
+    """La fonction 'estMinuscule' retourne si un caractère donné en argument est une lettre minuscule ou non
+
+    ARGS : 
+
+        * car : un caractère 
+
+    RETURN : un booléen
+    """
     return ord(car) <= 122 and ord(car) >= 97   # les minuscules sont comprises entre les bornes 97 et 122 en ASCII
 
 
-"""La fonction 'estMajuscule' retourne si un caractère donné en argument est une lettre majuscule ou non"""
 def estMajuscule(car):
+    """La fonction 'estMajuscule' retourne si un caractère donné en argument est une lettre majuscule ou non
+
+    ARGS : 
+
+        * car : un caractère 
+
+    RETURN : un booléen
+    """
     return ord(car) <= 90 and ord(car) >= 65    # les majuscules sont comprises entre les bornes 65 et 90 en ASCII
 
 
-"""La fonction 'decalCar' retourne une nouvelle lettre décalée de n positions dans l'alphabet"""
-def decalCar(car, n):
+def decalCar(car, n=1):
+    """La fonction 'decalCar' retourne une nouvelle lettre décalée de n positions dans l'alphabet
+
+    ARGS : 
+
+        * car : un caractère 
+        * n   : un entier (PAR DÉFAUT : 1)
+
+    RETURN : un caractère
+    """
     # on travaille avec un caractère 'car' et un entier n (peut être négatif ou positif)
     result = ''                 # on initialise une chaîne 'result' à vide
     decal = chr(ord(car) + n)	# on calcule la lettre décalée 'decal'
@@ -46,16 +78,32 @@ def decalCar(car, n):
 
 
 # Manipulation des chaînes
-"""La fonction 'encode' s'appuie sur la fonction 'decalCar' pour transformer une chaîne de caractères"""
 def encode(chaine, n=1):			# on travaille avec une chaine de caractère 'chaine' et un entier n
+    """La fonction 'encode' s'appuie sur la fonction 'decalCar' pour transformer une chaîne de caractères
+
+    ARGS : 
+
+        * chaine  : une chaîne de caractères
+        * n       : un entier (PAR DÉFAUT : 1)
+
+    RETURN : une chaîne de caractères
+    """
     decal = ''						# on initialise une chaine vide 'decal'
     for car in chaine:				# pour chaque caractère de 'chaine' :
         decal += decalCar(car, n)	# on ajoute à 'decal' l'équivalent décalé avec la fonction 'decalCar'
     return decal					# on retourne 'decal'
 
 
-"""La fonction 'decode' effectue l'inverse de la fonction 'encode' et retourne une nouvelle chaîne décodée"""
 def decode(chaine, n=1):			    # on travaille avec une chaine de caractère 'chaine' et un entier n
+    """La fonction 'decode' effectue l'inverse de la fonction 'encode' et retourne une nouvelle chaîne décodée
+
+    ARGS : 
+
+        * chaine  : une chaîne de caractères
+        * n       : un entier (PAR DÉFAUT : 1)
+
+    RETURN : une chaîne de caractères
+    """
     origin = ''							# on initialise une chaine vide 'origin'
     for car in chaine:					# pour chaque caractère de 'chaine' :
         origin += decalCar(car, -n)	    # on ajoute à 'origin' l'équivalent décalé avec la fonction 'decalCar'
@@ -65,14 +113,14 @@ def decode(chaine, n=1):			    # on travaille avec une chaine de caractère 'cha
 print("*************** Batterie de test du chiffrement de César ***************\n")
 
 # Termes simples
-blabla = "blabla"
-blabla_coded = encode(blabla)
-print(f" Le terme '{blabla}' décalé de 1 donne :\n\t->  {blabla_coded}")
-print(f" Décodons '{blabla_coded}' :\n\t->  {decode(blabla_coded)}\n")
+term = "blabla"
+coded_term = encode(term)
+print(f" Le terme '{term}' décalé de 1 donne :\n\t->  {coded_term}")
+print(f" Décodons '{coded_term}' :\n\t->  {decode(coded_term)}\n")
 
-blabla_coded = encode(blabla, 10)
-print(f" Le terme '{blabla}' décalé de 10 donne :\n\t->  {blabla_coded}")
-print(f" Décodons '{blabla_coded}' :\n\t-> {decode(blabla_coded, 10)}\n")
+coded_term = encode(term, 10)
+print(f" Le terme '{term}' décalé de 10 donne :\n\t->  {coded_term}")
+print(f" Décodons '{coded_term}' :\n\t-> {decode(coded_term, 10)}\n")
 
 # Plus complexes (avec des éléments hors alphabet et des majuscules)
 sent = "Oh! Un chat mange dans l'espace..."
